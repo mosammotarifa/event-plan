@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-
 import { Eye, EyeOff, Mail, LockKeyhole, ArrowLeft } from "lucide-react";
 import { signIn } from "@/lib/auth.client";
 
@@ -10,30 +9,40 @@ export default function SignInPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
   const onSubmit = async (e) => {
     e.preventDefault();
+    setErrorMessage("");
+    setIsLoading(true);
 
-    const formData = new FormData(e.currentTarget);
-    const userData = Object.fromEntries(formData.entries());
+    try {
+      const { error } = await signIn.email({
+        email,
+        password,
+        callbackURL: "/",
+      });
 
-    const { data, error } = await signIn.email({
-      email: userData.email,
-      password: userData.password,
-      callbackURL: "/",
-    });
-
-    console.log(data, error);
+      if (error) {
+        setErrorMessage(error.message || "Invalid email or password.");
+      }
+    } catch (err) {
+      setErrorMessage(err.message || "Sign in failed. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   };
-  const handelsignInGoogle = async () => {
-    const data = await signIn.social({
-      provider: "google",
-    });
+
+  const handleSocialSignIn = async (provider) => {
+    setErrorMessage("");
+    try {
+      await signIn.social({ provider, callbackURL: "/" });
+    } catch (err) {
+      setErrorMessage(err.message || `Unable to sign in with ${provider}.`);
+    }
   };
-  const handelsignInGithut = async () => {
-    const data = await signIn.social({
-        provider: "github"
-    })
-}
+
   return (
     <main className="min-h-screen bg-[#FAF8F6] lg:grid lg:grid-cols-2">
       {/* Left: Wedding Photography */}
@@ -104,6 +113,12 @@ export default function SignInPage() {
             </p>
           </div>
 
+          {errorMessage && (
+            <p className="mb-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
+              {errorMessage}
+            </p>
+          )}
+
           {/* Email */}
           <form onSubmit={onSubmit} className="space-y-5">
             <div>
@@ -169,9 +184,10 @@ export default function SignInPage() {
             {/* Sign In Button */}
             <button
               type="submit"
-              className="flex w-full items-center justify-center bg-[#722F52] py-4 text-sm font-semibold tracking-wide text-white transition hover:bg-[#5E2543]"
+              disabled={isLoading}
+              className="flex w-full items-center justify-center bg-[#722F52] py-4 text-sm font-semibold tracking-wide text-white transition hover:bg-[#5E2543] disabled:opacity-60"
             >
-              SIGN IN
+              {isLoading ? "SIGNING IN..." : "SIGN IN"}
             </button>
           </form>
 
@@ -185,7 +201,7 @@ export default function SignInPage() {
           {/* Social Buttons */}
           <div className="grid grid-cols-2 gap-3">
             <button
-              onClick={handelsignInGoogle}
+              onClick={() => handleSocialSignIn("google")}
               type="button"
               className="flex items-center justify-center gap-2 border border-[#E6DDE1] bg-white py-3 text-sm font-medium text-[#29252B] hover:border-[#722F52]"
             >
@@ -194,7 +210,7 @@ export default function SignInPage() {
             </button>
 
             <button
-            onClick={handelsignInGithut}
+              onClick={() => handleSocialSignIn("github")}
               type="button"
               className="flex items-center justify-center gap-2 border border-[#E6DDE1] bg-white py-3 text-sm font-medium text-[#29252B] hover:border-[#722F52]"
             >

@@ -1,13 +1,12 @@
-import EventPlanningForm from "@/component/plan-your-event/EventPlanningForm";
-
+import EventPlanningForm from "@/components/plan-your-event/EventPlanningForm";
 import React from "react";
 
-const page = () => {
+const PlanYourEventPage = () => {
   return (
     <div>
-     <EventPlanningForm/>
+      <EventPlanningForm />
     </div>
   );
 };
 
-export default page;
+export default PlanYourEventPage;

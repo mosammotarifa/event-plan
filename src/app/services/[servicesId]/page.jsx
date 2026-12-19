@@ -2,15 +2,13 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
-import { servicesDatasId } from "@/lib/data";
+import { getServiceById } from "@/lib/data";
 
+export const dynamic = "force-dynamic";
 
 const ServiceDetailsPage = async ({ params }) => {
   const { servicesId } = await params;
-
-  const service = await servicesDatasId(servicesId);
-
-  // const service = servicesData.find((item) => item.serviceId === servicesId);
+  const service = await getServiceById(servicesId);
 
   if (!service || service.status !== "active") {
     notFound();
@@ -52,7 +50,7 @@ const ServiceDetailsPage = async ({ params }) => {
             </p>
 
             <Link
-              href={`/booking?serviceId=${service.serviceId}`}
+              href={`/plan-your-event?serviceId=${service.serviceId || service._id}`}
               className="mt-9 inline-flex items-center gap-2 rounded-full bg-[#722F52] px-8 py-4 font-semibold text-white transition hover:bg-[#59213F]"
             >
               Book This Service
@@ -87,7 +85,7 @@ const ServiceDetailsPage = async ({ params }) => {
           <div className="container mx-auto px-4">
             <div className="mb-12 text-center">
               <p className="mb-4 text-sm font-semibold uppercase tracking-[3px] text-[#722F52]">
-                What's Included
+                What&apos;s Included
               </p>
 
               <h2 className="text-3xl font-semibold text-[#29252B] md:text-5xl">
@@ -168,16 +166,16 @@ const ServiceDetailsPage = async ({ params }) => {
           <Sparkles className="mx-auto mb-6 text-white" size={32} />
 
           <h2 className="mx-auto max-w-2xl text-3xl font-semibold text-white md:text-5xl">
-            Let's Make Your Next Celebration Extraordinary.
+            Let&apos;s Make Your Next Celebration Extraordinary.
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl leading-8 text-white/80">
-            Tell us your vision. We'll help you turn it into a beautiful
+            Tell us your vision. We&apos;ll help you turn it into a beautiful
             experience.
           </p>
 
           <Link
-            href={`/booking?serviceId=${service.serviceId}`}
+            href={`/plan-your-event?serviceId=${service.serviceId || service._id}`}
             className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-semibold text-[#722F52] transition hover:bg-[#FAF8F6]"
           >
             Start Planning

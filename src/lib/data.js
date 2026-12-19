@@ -1,169 +1,96 @@
-import { jsxs } from "react/jsx-runtime";
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
-export const achievenmentsDatas = async () => {
-  const res = await fetch("http://localhost:5000/achievements");
-  if (!res.ok) {
-    throw new Error("faild to fetched the achievenments data");
-  }
-  const data = await res.json();
-  return data;
-};
-export const eventsDatas = async () => {
-  const res = await fetch("http://localhost:5000/events");
-  if (!res.ok) {
-    throw new Error("failed to fetched data form the enents.");
-  }
-  const data = await res.json();
-  return data;
-};
-export const servicesDatas = async () => {
-  const res = await fetch("http://localhost:5000/services");
-  if (!res.ok) {
-    throw new Error("failed to fetche the services dataa");
-  }
-  const data = await res.json();
-  return data;
-};
-export const servicesDatasId = async (servicesId) => {
-  const res = await fetch(`http://localhost:5000/services/${servicesId}`);
-  if (!res.ok) {
-    throw new Error("failed to fetche the services dataa");
-  }
-  const data = await res.json();
-  return data;
-};
+async function apiRequest(endpoint, options = {}, { fallback = undefined } = {}) {
+  const url = `${API_BASE_URL}${endpoint}`;
 
-export const reasonsDatas = async () => {
-  const res = await fetch("http://localhost:5000/reasons");
-  if (!res.ok) {
-    throw new Error("failed to fetche the services dataa");
-  }
+  try {
+    const res = await fetch(url, {
+      ...options,
+      headers: {
+        ...(options.body ? { "Content-Type": "application/json" } : {}),
+        ...options.headers,
+      },
+    });
 
-  const data = await res.json();
-  return data;
-};
-export const testimonialsDatas = async () => {
-  const res = await fetch("http://localhost:5000/testimonials");
-  if (!res.ok) {
-    throw new Error("failed to fetche the services dataa");
-  }
+    const contentType = res.headers.get("content-type") || "";
+    const data = contentType.includes("application/json")
+      ? await res.json()
+      : null;
 
-  const data = await res.json();
-  return data;
-};
-export const addTestimonial = async (testimonialData) => {
-  const res = await fetch("http://localhost:5000/testimonials", {
+    if (!res.ok) {
+      throw new Error(data?.message || `Request failed (${res.status})`);
+    }
+
+    return data;
+  } catch (error) {
+    if (fallback !== undefined) {
+      console.error(`API request failed for ${endpoint}:`, error.message);
+      return fallback;
+    }
+    throw error;
+  }
+}
+
+export const getAchievements = () =>
+  apiRequest("/achievements", { cache: "no-store" }, { fallback: [] });
+
+export const getEvents = () =>
+  apiRequest("/events", { cache: "no-store" }, { fallback: [] });
+
+export const getServices = () =>
+  apiRequest("/services", { cache: "no-store" }, { fallback: [] });
+
+export const getServiceById = (serviceId) =>
+  apiRequest(
+    `/services/${encodeURIComponent(serviceId)}`,
+    { cache: "no-store" },
+    { fallback: null },
+  );
+
+export const getReasons = () =>
+  apiRequest("/reasons", { cache: "no-store" }, { fallback: [] });
+
+export const getTestimonials = () =>
+  apiRequest("/testimonials", { cache: "no-store" }, { fallback: [] });
+
+export const addTestimonial = (testimonialData) =>
+  apiRequest("/testimonials", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify(testimonialData),
   });
 
-  const result = await res.json();
+export const getHowWeWork = () =>
+  apiRequest("/howwework", { cache: "no-store" }, { fallback: [] });
 
-  if (!res.ok) {
-    throw new Error(result.message || "Failed to submit feedback");
-  }
+export const getFaqs = () =>
+  apiRequest("/faq", { cache: "no-store" }, { fallback: [] });
 
-  return result;
-};
-export const howweworkDatas = async () => {
-  const res = await fetch("http://localhost:5000/howwework");
-  if (!res.ok) {
-    throw new Error("failed to fetche the services dataa");
-  }
-
-  const data = await res.json();
-  return data;
-};
-export const faqDatas = async () => {
-  const res = await fetch("http://localhost:5000/faq");
-  if (!res.ok) {
-    throw new Error("failed to fetche the services dataa");
-  }
-
-  const data = await res.json();
-  return data;
-};
-// POST: Submit a new event request
-export const createEventRequest = async (formData) => {
-  const res = await fetch("http://localhost:5000/event-requests", {
+export const createEventRequest = (formData) =>
+  apiRequest("/event-requests", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify(formData),
   });
 
-  const result = await res.json();
+export const getEventRequests = () =>
+  apiRequest("/event-requests", { cache: "no-store" }, { fallback: [] });
 
-  if (!res.ok) {
-    throw new Error(result.message || "Failed to submit event request");
-  }
-
-  return result;
-};
-
-// GET: Fetch all event requests
-export const getEventRequests = async () => {
-  const res = await fetch("http://localhost:5000/event-requests");
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch event requests");
-  }
-
-  const result = await res.json();
-
-  return result;
-};
-export const updateEventRequest = async (id, updatedData) => {
-  const res = await fetch(`http://localhost:5000/event-requests/${id}`, {
+export const updateEventRequest = (id, updatedData) =>
+  apiRequest(`/event-requests/${encodeURIComponent(id)}`, {
     method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify(updatedData),
   });
 
-  const result = await res.json();
-
-  if (!res.ok) {
-    throw new Error(result.message || "Failed to update event request");
-  }
-
-  return result;
-};
-
-export const deleteEventRequest = async (id) => {
-  const res = await fetch(`http://localhost:5000/event-requests/${id}`, {
+export const deleteEventRequest = (id) =>
+  apiRequest(`/event-requests/${encodeURIComponent(id)}`, {
     method: "DELETE",
   });
 
-  const result = await res.json();
+export const getMeetings = () =>
+  apiRequest("/meetings", { cache: "no-store" });
 
-  if (!res.ok) {
-    throw new Error(result.message || "Failed to delete event request");
-  }
-
-  return result;
-};
-// const fetchMeetings = async () => {
-//   try {
-//     setLoading(true);
-
-//     const response = await fetch("http://localhost:5000/meetings");
-
-//     if (!response.ok) {
-//       throw new Error("Failed to fetch meetings");
-//     }
-
-//     const data = await response.json();
-
-//     setMeetings(data);
-//   } catch (error) {
-//     setError(error.message);
-//   } finally {
-//     setLoading(false);
-//   }
-// };
+export const createMeeting = (bookingData) =>
+  apiRequest("/meetings", {
+    method: "POST",
+    body: JSON.stringify(bookingData),
+  });

@@ -1,6 +1,6 @@
-import AboutHero from "@/component/AboutUs/AboutHero";
-import MissionVision from "@/component/AboutUs/MissionVision";
-import OurStory from "@/component/AboutUs/OurStory";
+import AboutHero from "@/components/about/AboutHero";
+import MissionVision from "@/components/about/MissionVision";
+import OurStory from "@/components/about/OurStory";
 import React from "react";
 
 const AboutPage = () => {
@@ -8,7 +8,7 @@ const AboutPage = () => {
     <main>
       <AboutHero />
       <OurStory />
-      <MissionVision/>
+      <MissionVision />
     </main>
   );
 };

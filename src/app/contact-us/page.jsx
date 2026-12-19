@@ -1,18 +1,16 @@
-import ConsultationBooking from '@/component/contectUs.jsx/ConsultationBooking';
-import ContactHero from '@/component/contectUs.jsx/ContactHero';
-import ContactInfo from '@/component/contectUs.jsx/ContactInfo';
+import ConsultationBooking from "@/components/contact/ConsultationBooking";
+import ContactHero from "@/components/contact/ContactHero";
+import ContactInfo from "@/components/contact/ContactInfo";
+import React from "react";
 
-import React from 'react';
-
-const page = () => {
-    return (
-        <div>
-            <ContactHero/>
-            <ContactInfo/>
-            {/* <InquiryForm/> */}
-            <ConsultationBooking/>
-        </div>
-    );
+const ContactUsPage = () => {
+  return (
+    <div>
+      <ContactHero />
+      <ContactInfo />
+      <ConsultationBooking />
+    </div>
+  );
 };
 
-export default page;
+export default ContactUsPage;

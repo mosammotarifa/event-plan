@@ -2,46 +2,56 @@
 
 import { useState } from "react";
 import Link from "next/link";
-
 import { User, Mail, LockKeyhole, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { signIn, signUp } from "@/lib/auth.client";
 
 export default function SignUpPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    setErrorMessage("");
 
     const formData = new FormData(e.currentTarget);
     const userData = Object.fromEntries(formData.entries());
 
     if (userData.password !== userData.confirmPassword) {
-      alert("Passwords do not match!");
+      setErrorMessage("Passwords do not match!");
       return;
     }
 
-    const { data, error } = await signUp.email({
-      name: userData.name,
-      email: userData.email,
-      password: userData.password,
-      image: userData.image,
-      callbackURL: "/",
-    });
+    setIsLoading(true);
+    try {
+      const { error } = await signUp.email({
+        name: userData.name,
+        email: userData.email,
+        password: userData.password,
+        image: userData.image || undefined,
+        callbackURL: "/",
+      });
 
-    console.log(data, error);
+      if (error) {
+        setErrorMessage(error.message || "Failed to create account.");
+      }
+    } catch (err) {
+      setErrorMessage(err.message || "Sign up failed. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const handelsignInGoogle = async () => {
-    const data = await signIn.social({
-      provider: "google",
-    });
+  const handleSocialSignIn = async (provider) => {
+    setErrorMessage("");
+    try {
+      await signIn.social({ provider, callbackURL: "/" });
+    } catch (err) {
+      setErrorMessage(err.message || `Unable to sign up with ${provider}.`);
+    }
   };
-  const handelsignInGithut = async () => {
-    const data = await signIn.social({
-      provider: "github",
-    });
-  };
+
   return (
     <main className="min-h-screen bg-[#FAF8F6]">
       {/* Wedding Banner */}
@@ -74,7 +84,7 @@ export default function SignUpPage() {
           </h2>
 
           <p className="mt-4 text-sm text-white/80">
-            Let's make your special moments unforgettable.
+            Let&apos;s make your special moments unforgettable.
           </p>
         </div>
       </section>
@@ -107,6 +117,12 @@ export default function SignUpPage() {
                 events with us.
               </p>
             </div>
+
+            {errorMessage && (
+              <p className="mb-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
+                {errorMessage}
+              </p>
+            )}
 
             <form onSubmit={onSubmit} className="space-y-5">
               {/* Full Name */}
@@ -154,19 +170,21 @@ export default function SignUpPage() {
                   />
                 </div>
               </div>
+
               {/* Profile Image */}
               <div>
                 <label className="mb-2 block text-sm font-medium text-[#29252B]">
-                  Profile Image
+                  Profile Image URL (Optional)
                 </label>
 
                 <input
                   type="url"
                   name="image"
-                  accept="image/*"
-                  className="w-full rounded-lg border border-[#E6DDE1] bg-[#FAF8F6]/50 p-3 text-sm"
+                  placeholder="https://example.com/avatar.jpg"
+                  className="w-full rounded-lg border border-[#E6DDE1] bg-[#FAF8F6]/50 p-3 text-sm outline-none transition focus:border-[#722F52] focus:ring-2 focus:ring-[#722F52]/10"
                 />
               </div>
+
               {/* Password */}
               <div>
                 <label className="mb-2 block text-sm font-medium text-[#29252B]">
@@ -222,7 +240,9 @@ export default function SignUpPage() {
 
                   <button
                     type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    onClick={() =>
+                      setShowConfirmPassword(!showConfirmPassword)
+                    }
                     className="absolute right-4 top-1/2 -translate-y-1/2 text-[#A69AA1]"
                     aria-label="Toggle confirm password visibility"
                   >
@@ -238,25 +258,24 @@ export default function SignUpPage() {
               {/* Create Account */}
               <button
                 type="submit"
-                className="mt-2 w-full bg-[#722F52] py-4 text-sm font-semibold tracking-wide text-white transition hover:bg-[#5E2543]"
+                disabled={isLoading}
+                className="mt-2 w-full bg-[#722F52] py-4 text-sm font-semibold tracking-wide text-white transition hover:bg-[#5E2543] disabled:opacity-60"
               >
-                CREATE ACCOUNT
+                {isLoading ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}
               </button>
             </form>
 
             {/* Divider */}
             <div className="my-7 flex items-center gap-4">
               <div className="h-px flex-1 bg-[#E6DDE1]" />
-
               <span className="text-xs text-[#999099]">OR SIGN UP WITH</span>
-
               <div className="h-px flex-1 bg-[#E6DDE1]" />
             </div>
 
             {/* Social Buttons */}
             <div className="grid grid-cols-2 gap-3">
               <button
-                onClick={handelsignInGoogle}
+                onClick={() => handleSocialSignIn("google")}
                 type="button"
                 className="flex items-center justify-center gap-2 border border-[#E6DDE1] bg-white py-3 text-sm font-medium text-[#29252B] transition hover:border-[#722F52]"
               >
@@ -265,12 +284,11 @@ export default function SignUpPage() {
               </button>
 
               <button
-                onClick={handelsignInGithut}
+                onClick={() => handleSocialSignIn("github")}
                 type="button"
                 className="flex items-center justify-center gap-2 border border-[#E6DDE1] bg-white py-3 text-sm font-medium text-[#29252B] transition hover:border-[#722F52]"
               >
                 <span className="font-bold">GitHub</span>
-                GitHub
               </button>
             </div>
 

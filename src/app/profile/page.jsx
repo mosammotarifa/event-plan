@@ -1,6 +1,5 @@
-import ProfileInfo from "@/component/ProfileInfo";
+import ProfileInfo from "@/components/profile/ProfileInfo";
 import React from "react";
-
 
 const ProfilePage = () => {
   return (

@@ -2,18 +2,24 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MapPin, CalendarDays, ArrowLeft } from "lucide-react";
-import { eventsDatas } from "@/lib/data";
-import EventHighlights from "@/component/Events/EventHighlights";
-import EventGallery from "@/component/Events/EventGallery";
-import PlanningProcess from "@/component/Events/PlanningProcess";
+import { MapPin, CalendarDays, ArrowLeft, ArrowUpRight } from "lucide-react";
+import { getEvents } from "@/lib/data";
+import EventHighlights from "@/components/events/EventHighlights";
+import EventGallery from "@/components/events/EventGallery";
+import PlanningProcess from "@/components/events/PlanningProcess";
+
+export const dynamic = "force-dynamic";
 
 const EventDetailsPage = async ({ params }) => {
   const { id } = await params;
-
-  const events = await eventsDatas();
-
-  const event = events.find((item) => item.eventId === id);
+  const normalizedId = decodeURIComponent(id).toLowerCase();
+  const events = await getEvents();
+  const event = events.find(
+    (item) =>
+      item.eventId === id ||
+      item._id === id ||
+      item.category?.toLowerCase().includes(normalizedId),
+  );
 
   if (!event) {
     notFound();
@@ -90,6 +96,26 @@ const EventDetailsPage = async ({ params }) => {
 
       {/* Planning Process */}
       <PlanningProcess planningProcess={event.planningProcess} />
+
+      {/* Plan Similar Event CTA */}
+      <section className="bg-[#722F52] py-16 text-center text-white">
+        <div className="container mx-auto px-4">
+          <h2 className="mx-auto max-w-2xl text-3xl font-semibold md:text-4xl">
+            Inspired by This Celebration?
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/80 sm:text-base">
+            Let&apos;s bring your own dream celebration to life with thoughtful
+            planning and unforgettable details.
+          </p>
+          <Link
+            href="/plan-your-event"
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#722F52] transition hover:bg-[#FAF8F6]"
+          >
+            Plan Your Event
+            <ArrowUpRight size={18} />
+          </Link>
+        </div>
+      </section>
     </main>
   );
 };

@@ -1,28 +1,28 @@
-import Achievenments from '@/component/Achievenments';
-import Banner from '@/component/Banner';
-import CTA from '@/component/CTA';
-import Events from '@/component/Events';
-import FAQ from '@/component/FAQ';
-import Howwework from '@/component/Howwework';
-import Services from '@/component/Services';
-import Testimonials from '@/component/Testimonials';
-import WhyChooseUs from '@/component/WhyChooseUs';
+import React from "react";
+import Achievements from "@/components/home/Achievements";
+import Banner from "@/components/home/Banner";
+import CTA from "@/components/home/CTA";
+import Events from "@/components/home/Events";
+import FAQ from "@/components/home/FAQ";
+import HowWeWork from "@/components/home/HowWeWork";
+import Services from "@/components/home/Services";
+import Testimonials from "@/components/home/Testimonials";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
 
-import React from 'react';
+export const dynamic = "force-dynamic";
 
 const Home = () => {
   return (
     <div>
-    
-     <Banner/>
-     <Achievenments/>
-     <Events/>
-     <Services/>
-     <WhyChooseUs/> 
-     <Testimonials/>
-     <Howwework/>
-     <FAQ/>
-     <CTA/>
+      <Banner />
+      <Achievements />
+      <Events />
+      <Services />
+      <WhyChooseUs />
+      <Testimonials />
+      <HowWeWork />
+      <FAQ />
+      <CTA />
     </div>
   );
 };
