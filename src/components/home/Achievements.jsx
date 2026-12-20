@@ -11,49 +11,51 @@ const Achievements = async () => {
   const icons = [CalendarCheck, CalendarClock, Users, HeartHandshake];
 
   return (
-    <section className="container mx-auto px-4 py-12 sm:py-16 md:py-20">
-      {/* Heading */}
-      <div className="mb-10 text-center sm:mb-12 md:mb-14">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[3px] text-[#722F52] sm:text-sm sm:tracking-[4px]">
-          ✦ Our Achievements ✦
-        </p>
+    <section className="bg-white py-14 md:py-16">
+      <div className="mx-auto max-w-6xl px-4">
+        {/* Heading */}
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#722F52]">
+            Our Achievements
+          </p>
 
-        <h2 className="text-2xl font-bold text-[#29252B] sm:text-3xl md:text-4xl">
-          Every Event Tells a Story
-        </h2>
+          <h2 className="text-2xl font-bold text-[#29252B] sm:text-3xl">
+            Every Event Tells a Story
+          </h2>
 
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-gray-500">
-          Our journey of creating beautiful moments and unforgettable
-          experiences.
-        </p>
-      </div>
+          <p className="mt-3 text-sm leading-6 text-gray-500">
+            Our journey of creating beautiful moments and unforgettable
+            experiences.
+          </p>
+        </div>
 
-      {/* Statistics */}
-      <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 md:grid-cols-4 md:gap-y-10">
-        {achievementsData.map((item, index) => {
-          const Icon = icons[index % icons.length];
+        {/* Statistics */}
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+          {achievementsData.map((item, index) => {
+            const Icon = icons[index % icons.length];
 
-          return (
-            <div
-              key={item._id || item.title || index}
-              className="group px-2 text-center sm:px-3"
-            >
-              <div className="mb-4 flex justify-center">
-                <div className="rounded-full bg-[#F8EFF3] p-3 text-[#722F52] transition-all duration-300 group-hover:bg-[#722F52] group-hover:text-white">
-                  <Icon size={23} strokeWidth={1.7} />
+            return (
+              <div
+                key={item._id || item.title || index}
+                className="group rounded-xl border border-[#E9DDE3] bg-[#FAF8F6] p-5 text-center transition duration-300 hover:-translate-y-0.5 hover:shadow-sm"
+              >
+                <div className="mb-3 flex justify-center">
+                  <div className="rounded-lg bg-white p-2.5 text-[#722F52] shadow-sm transition duration-300 group-hover:bg-[#722F52] group-hover:text-white">
+                    <Icon size={20} strokeWidth={1.75} />
+                  </div>
                 </div>
+
+                <h3 className="text-2xl font-bold tracking-tight text-[#722F52] sm:text-3xl">
+                  {item.number}
+                </h3>
+
+                <p className="mt-1.5 text-xs font-medium text-gray-600 sm:text-sm">
+                  {item.title}
+                </p>
               </div>
-
-              <h3 className="text-3xl font-bold tracking-tight text-[#722F52] sm:text-4xl md:text-5xl">
-                {item.number}
-              </h3>
-
-              <p className="mt-3 text-xs font-medium text-gray-500 sm:text-sm">
-                {item.title}
-              </p>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </section>
   );

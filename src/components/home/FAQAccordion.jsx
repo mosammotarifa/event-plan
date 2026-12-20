@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, Minus, MessageCircle } from "lucide-react";
+import { Plus, Minus, MessageCircle, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 const FAQAccordion = ({ faqData }) => {
@@ -12,82 +12,87 @@ const FAQAccordion = ({ faqData }) => {
   };
 
   return (
-    <section className="bg-[#FAF8F6] py-12 sm:py-16 md:py-20">
-      <div className="container mx-auto px-4">
+    <section className="bg-white py-14 md:py-16">
+      <div className="mx-auto max-w-6xl px-4">
         {/* Heading */}
-        <div className="mb-10 text-center sm:mb-14">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[2px] text-[#722F52] sm:text-sm sm:tracking-[3px]">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#722F52]">
             Got Questions?
           </p>
 
-          <h2 className="text-2xl font-bold text-[#29252B] sm:text-3xl md:text-4xl">
+          <h2 className="text-2xl font-bold text-[#29252B] sm:text-3xl">
             Frequently Asked Questions
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-gray-500 sm:text-base">
+          <p className="mt-3 text-sm leading-6 text-gray-500">
             Everything you need to know about planning your perfect celebration
             with Bliss Haus.
           </p>
         </div>
 
         {/* FAQ Content */}
-        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-12">
+        <div className="grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
           {/* Left Side */}
-          <div>
-            <div className="mt-6 rounded-2xl bg-[#722F52] p-6 text-white sm:p-8">
-              <MessageCircle size={30} />
-
-              <h3 className="mt-4 text-xl font-semibold sm:text-2xl">
-                Still have questions?
-              </h3>
-
-              <p className="mt-3 text-sm leading-6 text-white/80">
-                Our team is always ready to help you plan your next special
-                event.
-              </p>
-
-              <Link
-                href="/contact-us"
-                className="mt-6 inline-block rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#722F52] transition hover:bg-gray-100 sm:text-base"
-              >
-                Contact Us
-              </Link>
+          <div className="rounded-xl bg-[#722F52] p-6 text-white shadow-sm sm:p-7">
+            <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/15">
+              <MessageCircle size={20} />
             </div>
+
+            <h3 className="mt-4 text-xl font-semibold">
+              Still have questions?
+            </h3>
+
+            <p className="mt-2 text-sm leading-6 text-white/80">
+              Our team is always ready to help you plan your next special event
+              or answer custom inquiries.
+            </p>
+
+            <Link
+              href="/contact-us"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#722F52] transition hover:bg-[#FAF8F6]"
+            >
+              Contact Us
+              <ArrowUpRight size={16} />
+            </Link>
           </div>
 
           {/* Right Side */}
-          <div className="space-y-3 sm:space-y-4">
-            {faqData.map((faq) => (
-              <div
-                key={faq.id}
-                className={`rounded-xl border p-4 transition-all duration-300 sm:p-5 ${
-                  activeId === faq.id
-                    ? "border-[#722F52] bg-white shadow-md"
-                    : "border-gray-200 bg-white"
-                }`}
-              >
-                <button
-                  onClick={() => handleToggle(faq.id)}
-                  className="flex w-full items-center justify-between gap-3 text-left sm:gap-4"
+          <div className="space-y-3">
+            {faqData.map((faq) => {
+              const isOpen = activeId === faq.id;
+
+              return (
+                <div
+                  key={faq.id}
+                  className={`rounded-xl border p-4 transition-all duration-200 sm:px-5 ${
+                    isOpen
+                      ? "border-[#722F52]/50 bg-[#FAF8F6] shadow-sm"
+                      : "border-[#E9DDE3] bg-white hover:border-[#722F52]/30"
+                  }`}
                 >
-                  <span className="text-sm font-semibold text-[#29252B] sm:text-base">
-                    {faq.question}
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleToggle(faq.id)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-4 text-left"
+                  >
+                    <span className="text-sm font-semibold text-[#29252B] sm:text-base">
+                      {faq.question}
+                    </span>
 
-                  {activeId === faq.id ? (
-                    <Minus className="shrink-0 text-[#722F52]" />
-                  ) : (
-                    <Plus className="shrink-0 text-[#722F52]" />
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#722F52]/10 text-[#722F52]">
+                      {isOpen ? <Minus size={15} /> : <Plus size={15} />}
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <p className="mt-3 border-t border-[#E9DDE3] pt-3 text-sm leading-6 text-gray-600">
+                      {faq.answer}
+                    </p>
                   )}
-                </button>
-
-                {activeId === faq.id && (
-                  <p className="mt-4 border-t border-gray-100 pt-4 text-sm leading-7 text-gray-500">
-                    {faq.answer}
-                  </p>
-                )}
-              </div>
-            ))}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

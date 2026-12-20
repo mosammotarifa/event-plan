@@ -1,9 +1,7 @@
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
-async function apiRequest(endpoint, options = {}, { fallback = undefined } = {}) {
-  const url = `${API_BASE_URL}${endpoint}`;
-
+async function requestJson(url, options = {}, { fallback = undefined } = {}) {
   try {
     const res = await fetch(url, {
       ...options,
@@ -25,12 +23,15 @@ async function apiRequest(endpoint, options = {}, { fallback = undefined } = {})
     return data;
   } catch (error) {
     if (fallback !== undefined) {
-      console.error(`API request failed for ${endpoint}:`, error.message);
+      console.error(`Request failed for ${url}:`, error.message);
       return fallback;
     }
     throw error;
   }
 }
+
+const apiRequest = (endpoint, options = {}, config = {}) =>
+  requestJson(`${API_BASE_URL}${endpoint}`, options, config);
 
 export const getAchievements = () =>
   apiRequest("/achievements", { cache: "no-store" }, { fallback: [] });
@@ -86,11 +87,38 @@ export const deleteEventRequest = (id) =>
     method: "DELETE",
   });
 
-export const getMeetings = () =>
-  apiRequest("/meetings", { cache: "no-store" });
+export const getSlotAvailability = (team, date) =>
+  requestJson(
+    `/api/consultations/availability?team=${encodeURIComponent(team)}&date=${encodeURIComponent(date)}`,
+    { cache: "no-store" },
+  );
+
+export const getMeetings = (params = {}) => {
+  const query = new URLSearchParams();
+  if (params.status) query.set("status", params.status);
+  if (params.team) query.set("team", params.team);
+  const qs = query.toString();
+  return requestJson(`/api/consultations${qs ? `?${qs}` : ""}`, {
+    cache: "no-store",
+  });
+};
 
 export const createMeeting = (bookingData) =>
-  apiRequest("/meetings", {
+  requestJson("/api/consultations", {
     method: "POST",
     body: JSON.stringify(bookingData),
   });
+
+export const updateMeetingStatus = (id, payload) =>
+  requestJson(`/api/consultations/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+
+export const cancelMeeting = (id) =>
+  requestJson(`/api/consultations/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  });
+
+export const getAdminCustomers = () =>
+  requestJson("/api/admin/customers", { cache: "no-store" });

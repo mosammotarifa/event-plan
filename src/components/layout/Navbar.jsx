@@ -3,20 +3,27 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, UserRound, X } from "lucide-react";
 import { useSession } from "@/lib/auth.client";
 import { PUBLIC_NAV_LINKS } from "@/lib/constants";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
   const { data: session } = useSession();
+
+  const isAdmin = session?.user?.role === "admin";
 
   const navLinks = [
     ...PUBLIC_NAV_LINKS,
-    ...(session?.user
-      ? [{ name: "Dashboard", href: "/dashboard/meetings" }]
+    ...(isAdmin
+      ? [{ name: "Admin Dashboard", href: "/dashboard/meetings" }]
       : []),
   ];
+
+  const isActive = (href) =>
+    href === "/" ? pathname === "/" : pathname?.startsWith(href);
 
   return (
     <div className="container relative mx-auto flex items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
@@ -42,17 +49,26 @@ const Navbar = () => {
 
       {/* Desktop Navigation */}
       <nav className="hidden lg:block">
-        <ul className="flex items-center gap-5 text-sm font-medium text-[#29252B] xl:gap-8">
-          {navLinks.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className="relative py-2 transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#722F52] after:transition-all after:duration-300 hover:text-[#722F52] hover:after:w-full"
-              >
-                {item.name}
-              </Link>
-            </li>
-          ))}
+        <ul className="flex items-center gap-5 text-sm font-medium xl:gap-8">
+          {navLinks.map((item) => {
+            const active = isActive(item.href);
+
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative py-2 transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#722F52] after:transition-all after:duration-300 active:text-[#5B2441] ${
+                    active
+                      ? "font-semibold text-[#722F52] after:w-full"
+                      : "text-[#29252B] after:w-0 hover:text-[#722F52] hover:after:w-full"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
 
@@ -61,7 +77,11 @@ const Navbar = () => {
         {session?.user ? (
           <Link
             href="/profile"
-            className="group flex items-center gap-3 rounded-full border border-[#E6DDE1] py-1.5 pl-1.5 pr-4 transition hover:border-[#722F52] hover:bg-[#FAF8F6]"
+            className={`group flex items-center gap-3 rounded-full border py-1.5 pl-1.5 pr-4 transition ${
+              isActive("/profile")
+                ? "border-[#722F52] bg-[#FAF8F6]"
+                : "border-[#E6DDE1] hover:border-[#722F52] hover:bg-[#FAF8F6]"
+            }`}
           >
             {session.user.image ? (
               <Image
@@ -79,21 +99,29 @@ const Navbar = () => {
             )}
 
             <span className="text-sm font-semibold text-[#722F52]">
-              My Profile
+              {isAdmin ? "Admin Profile" : "My Profile"}
             </span>
           </Link>
         ) : (
           <>
             <Link
               href="/sign-in"
-              className="rounded-xl border border-[#722F52] px-5 py-2.5 text-sm font-semibold text-[#722F52] transition-all hover:bg-[#722F52] hover:text-white"
+              className={`rounded-xl border border-[#722F52] px-5 py-2.5 text-sm font-semibold transition-all ${
+                isActive("/sign-in")
+                  ? "bg-[#722F52] text-white"
+                  : "text-[#722F52] hover:bg-[#722F52] hover:text-white"
+              }`}
             >
               Sign In
             </Link>
 
             <Link
               href="/sign-up"
-              className="rounded-xl bg-[#722F52] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#5B2441]"
+              className={`rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-all ${
+                isActive("/sign-up")
+                  ? "bg-[#5B2441]"
+                  : "bg-[#722F52] hover:bg-[#5B2441]"
+              }`}
             >
               Sign Up
             </Link>
@@ -115,18 +143,27 @@ const Navbar = () => {
       {isOpen && (
         <div className="absolute left-0 top-full z-50 w-full border-t border-[#722F52]/10 bg-white px-5 py-6 shadow-xl sm:px-8 lg:hidden">
           <nav>
-            <ul className="flex flex-col gap-1 text-sm font-medium text-[#29252B]">
-              {navLinks.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setIsOpen(false)}
-                    className="block rounded-lg px-4 py-3 transition-colors duration-300 hover:bg-[#F5EAF0] hover:text-[#722F52]"
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
+            <ul className="flex flex-col gap-1 text-sm font-medium">
+              {navLinks.map((item) => {
+                const active = isActive(item.href);
+
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setIsOpen(false)}
+                      aria-current={active ? "page" : undefined}
+                      className={`block rounded-lg px-4 py-3 transition-colors duration-300 ${
+                        active
+                          ? "bg-[#F5EAF0] font-semibold text-[#722F52]"
+                          : "text-[#29252B] hover:bg-[#F5EAF0] hover:text-[#722F52]"
+                      }`}
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -136,7 +173,11 @@ const Navbar = () => {
               <Link
                 href="/profile"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-3 rounded-xl border border-[#E6DDE1] p-3 transition hover:bg-[#FAF8F6]"
+                className={`flex items-center gap-3 rounded-xl border p-3 transition ${
+                  isActive("/profile")
+                    ? "border-[#722F52] bg-[#FAF8F6]"
+                    : "border-[#E6DDE1] hover:bg-[#FAF8F6]"
+                }`}
               >
                 {session.user.image ? (
                   <Image
@@ -157,7 +198,9 @@ const Navbar = () => {
                   <p className="text-sm font-semibold text-[#29252B]">
                     {session.user.name || "My Profile"}
                   </p>
-                  <p className="text-xs text-[#777078]">View Profile</p>
+                  <p className="text-xs text-[#777078]">
+                    {isAdmin ? "Admin Account" : "View Profile"}
+                  </p>
                 </div>
               </Link>
             ) : (
@@ -165,7 +208,11 @@ const Navbar = () => {
                 <Link
                   href="/sign-in"
                   onClick={() => setIsOpen(false)}
-                  className="w-full rounded-xl border border-[#722F52] px-5 py-3 text-center text-sm font-semibold text-[#722F52]"
+                  className={`w-full rounded-xl border border-[#722F52] px-5 py-3 text-center text-sm font-semibold ${
+                    isActive("/sign-in")
+                      ? "bg-[#722F52] text-white"
+                      : "text-[#722F52]"
+                  }`}
                 >
                   Sign In
                 </Link>
@@ -173,7 +220,9 @@ const Navbar = () => {
                 <Link
                   href="/sign-up"
                   onClick={() => setIsOpen(false)}
-                  className="w-full rounded-xl bg-[#722F52] px-5 py-3 text-center text-sm font-semibold text-white"
+                  className={`w-full rounded-xl px-5 py-3 text-center text-sm font-semibold text-white ${
+                    isActive("/sign-up") ? "bg-[#5B2441]" : "bg-[#722F52]"
+                  }`}
                 >
                   Sign Up
                 </Link>

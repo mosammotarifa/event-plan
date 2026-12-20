@@ -116,82 +116,93 @@ const MyEventRequestsClient = ({ initialRequests }) => {
   };
 
   return (
-    <section className="bg-[#FAF8F6] px-4 py-16 md:px-8 md:py-24">
-      <div className="mx-auto max-w-7xl">
+    <section className="bg-[#FAF8F6] px-4 py-14 md:px-8 md:py-16">
+      <div className="mx-auto max-w-6xl">
         {/* HEADER */}
         <div className="mb-10 text-center">
-          <p className="flex items-center justify-center gap-2 text-sm font-semibold tracking-[0.2em] text-[#722F52]">
-            <Sparkles size={17} />
-            YOUR EVENT JOURNEY
+          <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#722F52]">
+            <Sparkles size={15} />
+            Your Event Journey
           </p>
 
-          <h2 className="mt-3 text-3xl font-semibold text-[#29252B] md:text-4xl">
+          <h2 className="mt-2 text-2xl font-semibold text-[#29252B] sm:text-3xl">
             My Event Requests
           </h2>
         </div>
 
         {/* EMPTY STATE */}
         {requests.length === 0 && (
-          <div className="rounded-3xl border border-[#E9DDE3] bg-white px-6 py-16 text-center">
-            <ClipboardList size={45} className="mx-auto text-[#722F52]" />
-            <h3 className="mt-5 text-xl font-semibold text-[#29252B]">
+          <div className="rounded-xl border border-[#E9DDE3] bg-white px-6 py-12 text-center shadow-sm">
+            <ClipboardList size={38} className="mx-auto text-[#722F52]" />
+            <h3 className="mt-4 text-lg font-semibold text-[#29252B]">
               No Event Requests Yet
             </h3>
           </div>
         )}
 
         {/* REQUEST CARDS */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {requests.map((request) => (
-            <div
+            <article
               key={request._id}
-              className="overflow-hidden rounded-2xl border border-[#E9DDE3] bg-white shadow-sm"
+              className="flex flex-col overflow-hidden rounded-xl border border-[#E9DDE3] bg-white shadow-sm transition hover:shadow-md"
             >
-              <div className="bg-[#722F52] p-5 text-white">
-                <p className="text-xs tracking-widest text-white/70">
-                  EVENT REQUEST
-                </p>
+              <div className="flex items-center justify-between gap-3 border-b border-[#E9DDE3] bg-[#722F52] px-4 py-3.5 text-white">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-medium uppercase tracking-widest text-white/75">
+                    Event Request
+                  </p>
+                  <h3 className="truncate text-base font-semibold">
+                    {request.eventType}
+                  </h3>
+                </div>
 
-                <h3 className="mt-2 text-xl font-semibold">
-                  {request.eventType}
-                </h3>
-
-                <span className="mt-2 inline-block rounded-full bg-white/15 px-3 py-1 text-xs capitalize">
+                <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium capitalize">
                   {request.status || "Pending"}
                 </span>
               </div>
 
-              <div className="space-y-4 p-5">
-                <p className="flex items-center gap-3 text-sm text-gray-600">
-                  <CalendarDays size={17} className="text-[#722F52]" />
-                  {request.eventDate || "Date not decided"}
-                </p>
+              <div className="flex flex-1 flex-col gap-3.5 p-4">
+                <div className="grid grid-cols-2 gap-2.5 text-xs text-gray-600">
+                  <p className="flex items-center gap-2">
+                    <CalendarDays size={14} className="shrink-0 text-[#722F52]" />
+                    <span className="truncate">
+                      {request.eventDate || "Not decided"}
+                    </span>
+                  </p>
 
-                <p className="flex items-center gap-3 text-sm text-gray-600">
-                  <Users size={17} className="text-[#722F52]" />
-                  {request.guestCount || "Not decided"} Guests
-                </p>
+                  <p className="flex items-center gap-2">
+                    <Users size={14} className="shrink-0 text-[#722F52]" />
+                    <span className="truncate">
+                      {request.guestCount || "TBD"} Guests
+                    </span>
+                  </p>
 
-                <p className="flex items-center gap-3 text-sm text-gray-600">
-                  <MapPin size={17} className="text-[#722F52]" />
-                  {request.location || "Location not decided"}
-                </p>
+                  <p className="flex items-center gap-2">
+                    <MapPin size={14} className="shrink-0 text-[#722F52]" />
+                    <span className="truncate">
+                      {request.location || "TBD"}
+                    </span>
+                  </p>
 
-                <p className="flex items-center gap-3 text-sm text-gray-600">
-                  <Wallet size={17} className="text-[#722F52]" />
-                  {request.budget || "Budget not decided"}
-                </p>
+                  <p className="flex items-center gap-2">
+                    <Wallet size={14} className="shrink-0 text-[#722F52]" />
+                    <span className="truncate">
+                      {request.budget || "Not decided"}
+                    </span>
+                  </p>
+                </div>
 
-                <div className="border-t border-[#E9DDE3] pt-4">
-                  <p className="mb-3 text-sm font-semibold text-[#29252B]">
+                <div className="border-t border-[#E9DDE3] pt-3">
+                  <p className="mb-2 text-xs font-semibold text-[#29252B]">
                     Selected Services
                   </p>
 
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {request.services?.map((service) => (
                       <span
                         key={service}
-                        className="rounded-full bg-[#FAF8F6] px-3 py-1.5 text-xs text-[#722F52]"
+                        className="rounded-full bg-[#FAF8F6] px-2.5 py-1 text-[11px] font-medium text-[#722F52]"
                       >
                         {service}
                       </span>
@@ -199,30 +210,27 @@ const MyEventRequestsClient = ({ initialRequests }) => {
                   </div>
                 </div>
 
-                <div className="border-t border-[#E9DDE3] pt-4">
-                  <p className="text-sm font-semibold text-[#29252B]">
+                <div className="border-t border-[#E9DDE3] pt-3 text-xs">
+                  <p className="font-semibold text-[#29252B]">
                     {request.fullName}
                   </p>
-                  <p className="text-xs text-gray-500">{request.email}</p>
-                  <p className="text-xs text-gray-500">{request.phone}</p>
+                  <p className="truncate text-gray-500">{request.email}</p>
+                  <p className="text-gray-500">{request.phone}</p>
                 </div>
 
                 {request.message && (
-                  <div className="border-t border-[#E9DDE3] pt-4">
-                    <p className="mb-2 text-sm font-semibold">Your Message</p>
-                    <p className="text-sm leading-6 text-gray-500">
-                      {request.message}
-                    </p>
-                  </div>
+                  <p className="line-clamp-2 border-t border-[#E9DDE3] pt-3 text-xs leading-5 text-gray-500">
+                    {request.message}
+                  </p>
                 )}
 
                 {/* EDIT & DELETE */}
-                <div className="flex gap-3 border-t border-[#E9DDE3] pt-4">
+                <div className="mt-auto flex gap-2.5 border-t border-[#E9DDE3] pt-3">
                   <button
                     onClick={() => handleEdit(request)}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#722F52] py-2.5 text-sm font-semibold text-[#722F52] hover:bg-[#722F52] hover:text-white"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#722F52] py-2 text-xs font-semibold text-[#722F52] transition hover:bg-[#722F52] hover:text-white"
                   >
-                    <Pencil size={15} />
+                    <Pencil size={13} />
                     Edit
                   </button>
 
@@ -231,14 +239,14 @@ const MyEventRequestsClient = ({ initialRequests }) => {
                       setActionError("");
                       setDeletingId(request._id);
                     }}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-red-200 py-2.5 text-sm font-semibold text-red-500 hover:bg-red-500 hover:text-white"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-red-200 py-2 text-xs font-semibold text-red-500 transition hover:bg-red-500 hover:text-white"
                   >
-                    <Trash2 size={15} />
+                    <Trash2 size={13} />
                     Delete
                   </button>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
@@ -246,9 +254,9 @@ const MyEventRequestsClient = ({ initialRequests }) => {
       {/* EDIT FORM MODAL */}
       {editingRequest && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6">
-            <div className="mb-6 flex items-center justify-between">
-              <h3 className="text-2xl font-semibold text-[#29252B]">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6">
+            <div className="mb-5 flex items-center justify-between">
+              <h3 className="text-xl font-semibold text-[#29252B]">
                 Edit Event Request
               </h3>
 
@@ -257,7 +265,7 @@ const MyEventRequestsClient = ({ initialRequests }) => {
                 onClick={() => setEditingRequest(null)}
                 aria-label="Close edit modal"
               >
-                <X />
+                <X size={20} />
               </button>
             </div>
 
@@ -278,7 +286,7 @@ const MyEventRequestsClient = ({ initialRequests }) => {
                 { label: "Location", name: "location" },
               ].map((field) => (
                 <div key={field.name}>
-                  <label className="mb-2 block text-sm font-medium text-[#29252B]">
+                  <label className="mb-1.5 block text-sm font-medium text-[#29252B]">
                     {field.label}
                   </label>
 
@@ -290,14 +298,14 @@ const MyEventRequestsClient = ({ initialRequests }) => {
                     name={field.name}
                     value={formData[field.name]}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-[#E9DDE3] px-4 py-3 outline-none focus:border-[#722F52]"
+                    className="w-full rounded-xl border border-[#E9DDE3] px-4 py-2.5 text-sm outline-none focus:border-[#722F52]"
                   />
                 </div>
               ))}
 
               {/* EVENT TYPE */}
               <div>
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-1.5 block text-sm font-medium">
                   Event Type
                 </label>
 
@@ -305,7 +313,7 @@ const MyEventRequestsClient = ({ initialRequests }) => {
                   name="eventType"
                   value={formData.eventType}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-[#E9DDE3] px-4 py-3 outline-none"
+                  className="w-full rounded-xl border border-[#E9DDE3] px-4 py-2.5 text-sm outline-none"
                 >
                   {EVENT_TYPES.map((type) => (
                     <option key={type} value={type}>
@@ -317,7 +325,7 @@ const MyEventRequestsClient = ({ initialRequests }) => {
 
               {/* SERVICES */}
               <div>
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-1.5 block text-sm font-medium">
                   Selected Services
                 </label>
 
@@ -333,31 +341,31 @@ const MyEventRequestsClient = ({ initialRequests }) => {
                         .filter(Boolean),
                     })
                   }
-                  className="w-full rounded-xl border border-[#E9DDE3] px-4 py-3 outline-none"
+                  className="w-full rounded-xl border border-[#E9DDE3] px-4 py-2.5 text-sm outline-none"
                 />
               </div>
 
               {/* MESSAGE */}
               <div>
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-1.5 block text-sm font-medium">
                   Your Message
                 </label>
 
                 <textarea
                   required
-                  rows={4}
+                  rows={3}
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-[#E9DDE3] px-4 py-3 outline-none focus:border-[#722F52]"
+                  className="w-full rounded-xl border border-[#E9DDE3] px-4 py-2.5 text-sm outline-none focus:border-[#722F52]"
                 />
               </div>
 
-              <div className="flex gap-3 pt-3">
+              <div className="flex gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setEditingRequest(null)}
-                  className="flex-1 rounded-xl border border-[#E9DDE3] py-3"
+                  className="flex-1 rounded-xl border border-[#E9DDE3] py-2.5 text-sm font-medium"
                 >
                   Cancel
                 </button>
@@ -365,9 +373,9 @@ const MyEventRequestsClient = ({ initialRequests }) => {
                 <button
                   type="submit"
                   disabled={isMutating}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#722F52] py-3 font-semibold text-white disabled:opacity-60"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#722F52] py-2.5 text-sm font-semibold text-white disabled:opacity-60"
                 >
-                  <Save size={17} />
+                  <Save size={16} />
                   {isMutating ? "Saving..." : "Save Changes"}
                 </button>
               </div>
@@ -379,14 +387,14 @@ const MyEventRequestsClient = ({ initialRequests }) => {
       {/* DELETE CONFIRMATION */}
       {deletingId && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-3xl bg-white p-7 text-center">
-            <Trash2 size={35} className="mx-auto text-red-500" />
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 text-center">
+            <Trash2 size={32} className="mx-auto text-red-500" />
 
-            <h3 className="mt-5 text-xl font-semibold text-[#29252B]">
+            <h3 className="mt-4 text-lg font-semibold text-[#29252B]">
               Delete Event Request?
             </h3>
 
-            <p className="mt-3 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-gray-500">
               Are you sure you want to delete this request? This action cannot
               be undone.
             </p>
@@ -397,11 +405,11 @@ const MyEventRequestsClient = ({ initialRequests }) => {
               </p>
             )}
 
-            <div className="mt-7 flex gap-3">
+            <div className="mt-6 flex gap-3">
               <button
                 type="button"
                 onClick={() => setDeletingId(null)}
-                className="flex-1 rounded-xl border border-[#E9DDE3] py-3"
+                className="flex-1 rounded-xl border border-[#E9DDE3] py-2.5 text-sm font-medium"
               >
                 Cancel
               </button>
@@ -410,7 +418,7 @@ const MyEventRequestsClient = ({ initialRequests }) => {
                 type="button"
                 disabled={isMutating}
                 onClick={handleDelete}
-                className="flex-1 rounded-xl bg-red-500 py-3 font-semibold text-white disabled:opacity-60"
+                className="flex-1 rounded-xl bg-red-500 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
               >
                 {isMutating ? "Deleting..." : "Confirm Delete"}
               </button>

@@ -107,9 +107,14 @@ const ProfileInfo = () => {
 
           <p className="mt-2 text-sm text-gray-500">{user.email}</p>
 
-          <span className="mt-3 inline-block rounded-full bg-[#F5EAF0] px-4 py-1.5 text-xs font-semibold text-[#722F52]">
-            BLISS HAUS Member
-          </span>
+          <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
+            <span className="inline-block rounded-full bg-[#F5EAF0] px-4 py-1.5 text-xs font-semibold text-[#722F52]">
+              BLISS HAUS Member
+            </span>
+            <span className="inline-block rounded-full border border-[#722F52]/20 bg-[#FAF8F6] px-3.5 py-1.5 text-xs font-semibold capitalize text-[#29252B]">
+              Role: {user.role || "customer"}
+            </span>
+          </div>
         </div>
 
         <div className="flex flex-wrap justify-center gap-3">

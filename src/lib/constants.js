@@ -25,6 +25,34 @@ export const BUDGET_OPTIONS = [
   "Not Decided Yet",
 ];
 
+export const CONSULTATION_TEAMS = [
+  {
+    id: "wedding-plan",
+    name: "Team Wedding Plan",
+    tagline: "Weddings, Gaye Holud & Receptions",
+    description:
+      "Dedicated specialists for wedding timelines, venue styling, rituals, and vendor management.",
+  },
+  {
+    id: "corporate-plan",
+    name: "Team Corporate Plan",
+    tagline: "Conferences, Galas & Brand Launches",
+    description:
+      "Structured corporate planners for executive summits, product launches, and company events.",
+  },
+  {
+    id: "special-plan",
+    name: "Team Special Plan",
+    tagline: "Birthdays, Engagements & Private Events",
+    description:
+      "Creative planners for milestone birthdays, engagements, anniversaries, and custom celebrations.",
+  },
+];
+
+export const CONSULTATION_TEAM_MAP = Object.fromEntries(
+  CONSULTATION_TEAMS.map((team) => [team.id, team]),
+);
+
 export const CONSULTATION_TIME_SLOTS = [
   "10:00 AM",
   "11:00 AM",

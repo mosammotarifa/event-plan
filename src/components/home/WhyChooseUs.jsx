@@ -17,12 +17,12 @@ const WhyChooseUs = async () => {
   const reasons = await getReasons();
 
   return (
-    <section className="bg-[#FAF8F6] py-12 sm:py-16 md:py-20 lg:py-24">
-      <div className="container mx-auto px-4">
-        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
+    <section className="bg-[#FAF8F6] py-14 md:py-16">
+      <div className="mx-auto max-w-6xl px-4">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           {/* Left Side - Image */}
           <div className="relative mx-auto w-full max-w-lg">
-            <div className="relative h-[350px] overflow-hidden rounded-3xl sm:h-[450px] md:h-[550px]">
+            <div className="relative h-[340px] overflow-hidden rounded-2xl border border-[#E9DDE3] sm:h-[420px]">
               <Image
                 src="/event-plan-whychooseus.png"
                 alt="Beautifully organized event venue"
@@ -33,18 +33,12 @@ const WhyChooseUs = async () => {
             </div>
 
             {/* Image Badge */}
-            <div className="absolute -bottom-5 right-0 rounded-2xl bg-[#722F52] p-4 text-white shadow-xl sm:-bottom-6 sm:-right-2 sm:p-5 md:-right-6 md:p-7">
-              <div className="flex items-center gap-2 sm:gap-3">
-                <CheckCircle2 size={26} className="shrink-0 sm:hidden" />
-                <CheckCircle2
-                  size={30}
-                  className="hidden shrink-0 sm:block"
-                />
+            <div className="absolute -bottom-4 right-3 rounded-xl bg-[#722F52] px-4 py-3 text-white shadow-lg sm:-bottom-5 sm:right-4 sm:px-5 sm:py-4">
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 size={22} className="shrink-0" />
                 <div>
-                  <p className="text-sm font-bold sm:text-base">
-                    Every Detail Matters
-                  </p>
-                  <p className="text-[11px] text-white/80 sm:text-xs">
+                  <p className="text-sm font-semibold">Every Detail Matters</p>
+                  <p className="text-[11px] text-white/80">
                     Your vision, our commitment
                   </p>
                 </div>
@@ -53,45 +47,43 @@ const WhyChooseUs = async () => {
           </div>
 
           {/* Right Side - Content */}
-          <div className="pt-5 lg:pt-0">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[2px] text-[#722F52] sm:text-sm sm:tracking-[3px]">
-              Why Choose Event Plan?
+          <div className="pt-4 lg:pt-0">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#722F52]">
+              Why Choose Bliss Haus
             </p>
 
-            <h2 className="text-2xl font-bold leading-tight text-[#29252B] sm:text-3xl md:text-4xl lg:text-5xl">
+            <h2 className="text-2xl font-bold leading-tight text-[#29252B] sm:text-3xl md:text-4xl">
               More Than Planning,
               <span className="text-[#722F52]"> We Create Memories.</span>
             </h2>
 
-            <p className="mt-4 max-w-xl text-sm leading-7 text-gray-500 sm:mt-5 sm:text-base">
-              Every celebration deserves thoughtful planning and special
-              attention. We bring your ideas together with creativity, care,
-              and organized execution to make every occasion meaningful.
+            <p className="mt-3 max-w-xl text-sm leading-7 text-gray-600">
+              Every celebration deserves thoughtful planning and personal care.
+              We bring your ideas together with creativity and seamless
+              execution.
             </p>
 
             {/* Reasons */}
-            <div className="mt-7 grid gap-5 sm:mt-9 sm:grid-cols-2 sm:gap-6">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {reasons.map((reason, index) => {
                 const ReasonIcon = reasonIcons[index % reasonIcons.length];
 
                 return (
                   <div
                     key={reason.reasonId || reason._id || index}
-                    className="group flex gap-3 sm:gap-4"
+                    className="group rounded-xl border border-[#E9DDE3] bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#722F52] shadow-sm transition duration-300 group-hover:bg-[#722F52] group-hover:text-white sm:h-12 sm:w-12">
-                      <ReasonIcon size={23} />
+                    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[#722F52]/10 text-[#722F52] transition duration-300 group-hover:bg-[#722F52] group-hover:text-white">
+                      <ReasonIcon size={18} />
                     </div>
 
-                    <div>
-                      <h3 className="mb-2 text-sm font-bold text-[#29252B] transition group-hover:text-[#722F52] sm:text-base">
-                        {reason.title}
-                      </h3>
+                    <h3 className="text-sm font-semibold text-[#29252B] transition group-hover:text-[#722F52]">
+                      {reason.title}
+                    </h3>
 
-                      <p className="text-xs leading-6 text-gray-500 sm:text-sm">
-                        {reason.description}
-                      </p>
-                    </div>
+                    <p className="mt-1.5 text-xs leading-5 text-gray-600">
+                      {reason.description}
+                    </p>
                   </div>
                 );
               })}
@@ -100,10 +92,10 @@ const WhyChooseUs = async () => {
             {/* CTA */}
             <Link
               href="/plan-your-event"
-              className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-[#722F52] px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:bg-[#542039] hover:shadow-lg sm:mt-10 sm:gap-3 sm:px-7 sm:py-3.5 sm:text-base"
+              className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#722F52] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#542039]"
             >
               Let&apos;s Plan Your Event
-              <ArrowUpRight size={19} />
+              <ArrowUpRight size={17} />
             </Link>
           </div>
         </div>

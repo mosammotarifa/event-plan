@@ -15,7 +15,7 @@ const TestimonialFormToggle = () => {
   };
 
   return (
-    <div className="mt-10 text-center">
+    <div className="text-center">
       <p className="mb-5 text-base font-semibold text-[#29252B] sm:text-lg">
         Have we made your special day memorable?
       </p>
